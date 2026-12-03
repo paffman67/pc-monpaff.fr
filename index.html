@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PC BUILDER | Configuration Gaming</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090d16;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #202b40;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #39a9ff;
+}
+
+.logo span {
+    color: white;
+}
+
+header a {
+    color: #aaa;
+    text-decoration: none;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 20px 50px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #39a9ff;
+}
+
+.hero p {
+    color: #9ba8bd;
+    font-size: 17px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 20px auto 80px;
+    padding: 30px;
+    background: #111a2a;
+    border: 1px solid #263650;
+    border-radius: 16px;
+}
+
+.container h2 {
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 17px;
+    margin: 15px 0;
+    background: #080e19;
+    color: white;
+    border: 1px solid #344966;
+    border-radius: 8px;
+    font-size: 20px;
+}
+
+button {
+    width: 100%;
+    padding: 17px;
+    background: #1689ed;
+    border: none;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #0069c9;
+    transform: translateY(-2px);
+}
+
+#result {
+    display: none;
+    margin-top: 35px;
+}
+
+.component {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px;
+    margin: 10px 0;
+    background: #19263a;
+    border-radius: 8px;
+}
+
+.component span:last-child {
+    color: #39a9ff;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    padding: 20px;
+    border-top: 1px solid #344966;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.total span:last-child {
+    color: #39a9ff;
+}
+
+.note {
+    color: #8998ad;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #718096;
+    border-top: 1px solid #202b40;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">PC <span>BUILDER</span></div>
+    <a href="#">Accueil</a>
+</header>
+
+<section class="hero">
+    <h1>TON PC GAMER.<br><span>TON BUDGET.</span></h1>
+    <p>Crée la configuration gaming qui te correspond.</p>
+</section>
+
+<div class="container">
+
+    <h2>💰 Quel est ton budget ?</h2>
+
+    <p style="color:#9ba8bd">
+        Entre le montant que tu souhaites dépenser :
+    </p>
+
+    <input
+        type="number"
+        id="budget"
+        placeholder="Exemple : 1000"
+        min="1"
+    >
+
+    <button onclick="generer()">
+        ⚡ GÉNÉRER MA CONFIGURATION
+    </button>
+
+    <div id="result">
+        <h2>🖥️ Ta configuration</h2>
+        <p id="description" style="color:#9ba8bd;margin-bottom:20px"></p>
+
+        <div id="components"></div>
+
+        <div class="total">
+            <span>TOTAL</span>
+            <span id="total"></span>
+        </div>
+
+        <p class="note">
+            Prix indicatifs de démonstration. Vérifie les prix,
+            les disponibilités et la compatibilité avant achat.
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    PC BUILDER © 2026 - Créé pour les gamers 🎮
+</footer>
+
+<script>
+
+const configurations = [
+{
+    budget: 400,
+    composants: [
+        ["Processeur", "Ryzen 5 5500", 75],
+        ["Carte graphique", "Radeon RX 6600", 160],
+        ["Carte mère", "A520M", 55],
+        ["RAM", "16 Go DDR4", 35],
+        ["SSD", "500 Go NVMe", 35],
+        ["Alimentation", "550W", 30],
+        ["Boîtier", "Boîtier gaming", 30]
+    ]
+},
+{
+    budget: 600,
+    composants: [
+        ["Processeur", "Ryzen 5 5600", 100],
+        ["Carte graphique", "Radeon RX 7600", 230],
+        ["Carte mère", "B550M", 75],
+        ["RAM", "16 Go DDR4", 40],
+        ["SSD", "1 To NVMe", 55],
+        ["Alimentation", "650W", 50],
+        ["Boîtier", "Boîtier gaming", 50]
+    ]
+},
+{
+    budget: 800,
+    composants: [
+        ["Processeur", "Ryzen 5 5600", 100],
+        ["Carte graphique", "Radeon RX 9060 XT", 330],
+        ["Carte mère", "B550M", 85],
+        ["RAM", "32 Go DDR4", 65],
+        ["SSD", "1 To NVMe", 65],
+        ["Alimentation", "650W", 65],
+        ["Boîtier", "Boîtier gaming", 65]
+    ]
+},
+{
+    budget: 1000,
+    composants: [
+        ["Processeur", "Ryzen 5 7600", 170],
+        ["Carte graphique", "Radeon RX 9060 XT 16 Go", 350],
+        ["Carte mère", "B650M", 120],
+        ["RAM", "32 Go DDR5", 100],
+        ["SSD", "1 To NVMe", 75],
+        ["Alimentation", "750W", 85],
+        ["Boîtier", "Boîtier gaming", 65]
+    ]
+},
+{
+    budget: 1200,
+    composants: [
+        ["Processeur", "Ryzen 5 7600", 180],
+        ["Carte graphique", "Radeon RX 9060 XT 16 Go", 430],
+        ["Carte mère", "B650", 140],
+        ["RAM", "32 Go DDR5", 110],
+        ["SSD", "2 To NVMe", 110],
+        ["Alimentation", "750W Gold", 105],
+        ["Boîtier", "Boîtier gaming", 80]
+    ]
+},
+{
+    budget: 1500,
+    composants: [
+        ["Processeur", "Ryzen 7 9700X", 300],
+        ["Carte graphique", "Radeon RX 9070 XT", 600],
+        ["Carte mère", "B650", 150],
+        ["RAM", "32 Go DDR5", 110],
+        ["SSD", "2 To NVMe", 110],
+        ["Alimentation", "850W Gold", 120],
+        ["Boîtier", "Boîtier gaming", 90]
+    ]
+}
+];
+
+function generer() {
+
+    const budget = Number(document.getElementById("budget").value);
+    const result = document.getElementById("result");
+    const components = document.getElementById("components");
+
+    if (!budget || budget <= 0) {
+        alert("Entre un budget valide !");
+        return;
+    }
+
+    const config = [...configurations]
+        .reverse()
+        .find(c => c.budget <= budget);
+
+    if (!config) {
+        alert("Le budget minimum est de 400 €.");
+        return;
+    }
+
+    components.innerHTML = "";
+
+    let total = 0;
+
+    config.composants.forEach(c => {
+        total += c[2];
+
+        components.innerHTML += `
+            <div class="component">
+                <span>
+                    <b>${c[0]}</b><br>
+                    <small style="color:#9ba8bd">${c[1]}</small>
+                </span>
+                <span>${c[2]} €</span>
+            </div>
+        `;
+    });
+
+    document.getElementById("total").textContent =
+        total.toLocaleString("fr-FR") + " €";
+
+    document.getElementById("description").textContent =
+        "Configuration indicative pour un budget de " +
+        budget + " €.";
+
+    result.style.display = "block";
+
+    result.scrollIntoView({ behavior: "smooth" });
+}
+
+</script>
+
+</body>
+</html>
